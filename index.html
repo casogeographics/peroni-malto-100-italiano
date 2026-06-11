@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071018" />
+  <title>MALTO 100% ITALIANO — The Brewery Challenge</title>
+  <style>
+    :root{
+      --bg:#071018;--bg2:#0b1720;--panel:#0e1c25;--panel2:#132630;--line:rgba(255,255,255,.10);
+      --gold:#d5a24a;--gold2:#f0cd7d;--cream:#f4ead3;--green:#52b788;--red:#dc6a5a;--blue:#62a6c7;
+      --muted:#8da4ad;--text:#eef5f1;--shadow:0 20px 60px rgba(0,0,0,.34);
+      --radius:18px;
+    }
+    *{box-sizing:border-box} html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+    body{overflow-x:hidden;background:
+      radial-gradient(circle at 8% 0%,rgba(213,162,74,.12),transparent 28%),
+      radial-gradient(circle at 100% 35%,rgba(82,183,136,.08),transparent 25%),
+      linear-gradient(135deg,#071018,#0b1720 58%,#071018)}
+    button{font:inherit} .app{min-height:100vh;display:flex;flex-direction:column}
+    .topbar{height:76px;display:grid;grid-template-columns:minmax(230px,1fr) auto minmax(310px,1fr);gap:20px;align-items:center;padding:0 22px;border-bottom:1px solid var(--line);background:rgba(5,14,20,.88);backdrop-filter:blur(16px);position:sticky;top:0;z-index:20}
+    .brand{display:flex;align-items:center;gap:13px;min-width:0}.brand-mark{width:42px;height:42px;border:1px solid rgba(213,162,74,.55);border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,rgba(213,162,74,.17),rgba(213,162,74,.03));box-shadow:0 0 0 5px rgba(213,162,74,.05)}
+    .brand-mark svg{width:25px;height:25px}.eyebrow{font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold2);font-weight:800}.title{font-family:"Arial Narrow",Arial,sans-serif;font-size:23px;line-height:1;letter-spacing:.7px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.title span{color:var(--gold2)}
+    .phase{display:flex;align-items:center;gap:11px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035)}.phase-index{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1d160b;font-weight:900;font-family:"Arial Narrow",Arial,sans-serif;font-size:18px}.phase-copy b{font-size:12px;letter-spacing:.8px;text-transform:uppercase;display:block}.phase-copy span{font-size:10px;color:var(--muted)}
+    .top-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px}.icon-btn,.text-btn,.primary-btn,.secondary-btn{border:1px solid var(--line);background:rgba(255,255,255,.045);color:var(--text);border-radius:10px;cursor:pointer;transition:.22s ease}.icon-btn{width:38px;height:38px;display:grid;place-items:center}.icon-btn:hover,.text-btn:hover,.secondary-btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);transform:translateY(-1px)}.text-btn{padding:10px 13px;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}.primary-btn{padding:13px 16px;background:linear-gradient(135deg,var(--gold),#b97a2d);color:#21170a;border-color:#e7b35c;font-weight:900;letter-spacing:.7px;text-transform:uppercase;font-size:12px;box-shadow:0 10px 25px rgba(213,162,74,.19)}.primary-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.secondary-btn{padding:11px 14px;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}.primary-btn:disabled,.secondary-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+    .main{display:grid;grid-template-columns:250px minmax(540px,1fr) 340px;gap:14px;padding:14px;min-height:calc(100vh - 76px)}
+    .panel{background:linear-gradient(180deg,rgba(16,32,42,.96),rgba(10,23,31,.96));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:15px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panel-head h2,.panel-head h3{font-family:"Arial Narrow",Arial,sans-serif;font-size:18px;letter-spacing:1.2px;margin:0;text-transform:uppercase}.panel-head small{color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+    .left{display:flex;flex-direction:column;min-height:0}.metric-list{padding:8px 10px;display:flex;flex-direction:column;gap:3px}.metric{padding:9px 8px;border-radius:11px;transition:.2s}.metric:hover{background:rgba(255,255,255,.035)}.metric-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px}.metric-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.75px;color:#d8e5e4}.metric-value{font-family:"Arial Narrow",Arial,sans-serif;font-size:18px;letter-spacing:.4px}.bar{height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}.bar i{height:100%;display:block;border-radius:99px;transition:width .45s ease;background:linear-gradient(90deg,var(--gold),var(--gold2))}.metric[data-status="good"] .bar i{background:linear-gradient(90deg,#2c8764,#67c797)}.metric[data-status="bad"] .bar i{background:linear-gradient(90deg,#b34b45,#ef8573)}.metric-meta{font-size:9px;color:var(--muted);margin-top:5px;display:flex;justify-content:space-between}.delta.up{color:var(--green)}.delta.down{color:var(--red)}
+    .budget-card{margin:6px 10px 10px;padding:13px;border:1px solid rgba(213,162,74,.23);background:linear-gradient(135deg,rgba(213,162,74,.13),rgba(213,162,74,.035));border-radius:13px}.budget-card small{font-size:9px;letter-spacing:1.3px;text-transform:uppercase;color:var(--gold2);font-weight:800}.budget-card strong{font-family:"Arial Narrow",Arial,sans-serif;font-size:33px;display:block;margin-top:3px}.budget-card p{font-size:10px;color:var(--muted);line-height:1.45;margin:4px 0 0}.mission{margin-top:auto;border-top:1px solid var(--line);padding:13px 15px;background:rgba(255,255,255,.02)}.mission h3{font-family:"Arial Narrow",Arial,sans-serif;margin:0 0 8px;font-size:16px;letter-spacing:1px;text-transform:uppercase}.mission li{font-size:10px;color:var(--muted);line-height:1.55;margin-bottom:3px;padding-left:2px}.mission li::marker{color:var(--gold)}
+    .center{display:grid;grid-template-rows:minmax(445px,1fr) 232px;gap:14px;min-width:0}.map-panel{position:relative;overflow:hidden}.map-panel::before{content:"";position:absolute;inset:0;background:
+      linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px);background-size:36px 36px;opacity:.8;pointer-events:none}.map-panel::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 48% 45%,transparent 0 42%,rgba(3,12,17,.38) 100%);pointer-events:none}
+    .map-head{position:absolute;top:15px;left:17px;right:17px;display:flex;align-items:flex-start;justify-content:space-between;z-index:4}.map-title small{font-size:9px;color:var(--gold2);font-weight:900;letter-spacing:1.5px;text-transform:uppercase}.map-title h1{font-family:"Arial Narrow",Arial,sans-serif;font-size:28px;letter-spacing:1.3px;text-transform:uppercase;margin:3px 0 0}.map-title p{font-size:10px;color:var(--muted);margin:3px 0 0}.map-badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.badge{display:flex;align-items:center;gap:5px;border:1px solid var(--line);background:rgba(8,20,27,.76);padding:7px 8px;border-radius:999px;color:#c9d8d7;font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;backdrop-filter:blur(8px)}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 13px rgba(82,183,136,.8)}.dot.warn{background:var(--gold);box-shadow:0 0 13px rgba(213,162,74,.8)}
+    .map-svg{width:100%;height:100%;min-height:445px;position:relative;z-index:1}.route{stroke:rgba(213,162,74,.28);stroke-width:2;fill:none;stroke-dasharray:7 6;animation:dash 28s linear infinite}.route.secondary{stroke:rgba(98,166,199,.22);stroke-width:1.5}.map-shape{fill:rgba(82,183,136,.04);stroke:rgba(82,183,136,.17);stroke-width:1}.water-shape{fill:rgba(98,166,199,.08);stroke:rgba(98,166,199,.15);stroke-width:1}.field-lines{stroke:rgba(213,162,74,.14);stroke-width:1}.map-label{fill:rgba(238,245,241,.28);font-size:10px;letter-spacing:2px;font-weight:800}.map-small{fill:rgba(238,245,241,.26);font-size:7px;letter-spacing:1.4px;font-weight:700}.node{cursor:pointer;filter:drop-shadow(0 7px 12px rgba(0,0,0,.28));transition:.24s}.node circle.outer{fill:rgba(7,16,24,.96);stroke:rgba(255,255,255,.22);stroke-width:1.2}.node circle.ring{fill:none;stroke:rgba(213,162,74,.5);stroke-width:2;stroke-dasharray:3 4}.node circle.pulse{fill:rgba(213,162,74,.13);stroke:none;transform-origin:center;animation:pulse 3s ease-in-out infinite}.node text{font-family:Inter,Arial,sans-serif;fill:var(--text);font-size:9px;font-weight:900;letter-spacing:.8px;text-transform:uppercase}.node .sub{font-size:7px;fill:rgba(238,245,241,.5);font-weight:700;letter-spacing:1px}.node .symbol{font-family:"Arial Narrow",Arial,sans-serif;font-size:18px;fill:var(--gold2);font-weight:900}.node:hover{transform:translateY(-4px)}.node.selected circle.outer{stroke:var(--gold2);stroke-width:2}.node.selected circle.pulse{fill:rgba(213,162,74,.22);animation:pulse 1.8s ease-in-out infinite}.node.alert circle.outer{stroke:var(--red)}.node.alert .symbol{fill:#f49b8f}.node.ok circle.outer{stroke:var(--green)}
+    .map-overlay{position:absolute;left:16px;bottom:15px;z-index:5;display:flex;gap:8px;align-items:center}.turn-card{background:rgba(8,20,27,.8);border:1px solid var(--line);backdrop-filter:blur(10px);padding:9px 11px;border-radius:10px}.turn-card small{display:block;font-size:8px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);font-weight:800}.turn-card b{font-family:"Arial Narrow",Arial,sans-serif;font-size:19px;letter-spacing:.5px}.weather{display:flex;gap:10px;align-items:center}.weather b{color:var(--gold2)}
+    .ops-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}.timeline,.log{height:232px}.timeline-inner{padding:10px 12px;display:flex;gap:7px;height:calc(100% - 50px);align-items:stretch;overflow-x:auto}.month{min-width:61px;flex:1;border:1px solid var(--line);border-radius:11px;padding:9px 7px;background:rgba(255,255,255,.025);display:flex;flex-direction:column;justify-content:space-between;transition:.2s}.month.current{border-color:rgba(213,162,74,.75);background:rgba(213,162,74,.12);box-shadow:0 0 0 1px rgba(213,162,74,.14) inset}.month.done{border-color:rgba(82,183,136,.27);background:rgba(82,183,136,.05)}.month b{font-family:"Arial Narrow",Arial,sans-serif;font-size:15px;letter-spacing:.8px;text-transform:uppercase}.month span{font-size:9px;color:var(--muted);line-height:1.25}.month em{font-style:normal;font-size:8px;color:var(--gold2);font-weight:900;text-transform:uppercase;letter-spacing:1px}.log-list{height:calc(100% - 50px);overflow:auto;padding:9px 12px}.log-row{padding:7px 0 8px 13px;border-left:1px solid rgba(255,255,255,.12);position:relative}.log-row::before{content:"";position:absolute;left:-4px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--blue)}.log-row.action::before{background:var(--green)}.log-row.warning::before{background:var(--gold)}.log-row.critical::before{background:var(--red)}.log-row small{display:block;font-size:8px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}.log-row p{font-size:10px;line-height:1.4;margin:2px 0;color:#ccdcda}
+    .right{display:flex;flex-direction:column;min-height:0}.node-summary{padding:15px 15px 11px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,rgba(213,162,74,.09),transparent)}.node-kicker{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold2);font-weight:900}.node-summary h2{font-family:"Arial Narrow",Arial,sans-serif;font-size:26px;text-transform:uppercase;letter-spacing:1px;margin:3px 0 3px}.node-summary p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}.capacity-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px 15px;border-bottom:1px solid var(--line)}.cap{padding:8px 6px;border-radius:9px;background:rgba(255,255,255,.035);text-align:center}.cap small{display:block;font-size:8px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}.cap b{font-family:"Arial Narrow",Arial,sans-serif;font-size:19px;color:var(--cream)}
+    .action-area{padding:12px 12px 4px;overflow:auto;flex:1}.action-area h3{font-family:"Arial Narrow",Arial,sans-serif;font-size:17px;letter-spacing:1px;text-transform:uppercase;margin:0 2px 9px}.action-card{border:1px solid var(--line);background:rgba(255,255,255,.026);border-radius:12px;padding:10px;margin-bottom:8px;transition:.2s}.action-card:hover{border-color:rgba(213,162,74,.35);background:rgba(213,162,74,.05)}.action-card.applied{border-color:rgba(82,183,136,.36);background:rgba(82,183,136,.06)}.action-card.locked{opacity:.5}.action-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.action-top h4{font-size:11px;line-height:1.25;margin:0;text-transform:uppercase;letter-spacing:.5px}.action-cost{font-family:"Arial Narrow",Arial,sans-serif;font-size:16px;color:var(--gold2);white-space:nowrap}.action-card p{font-size:10px;color:var(--muted);line-height:1.45;margin:5px 0 8px}.effects{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}.effect{font-size:8px;font-weight:900;letter-spacing:.65px;text-transform:uppercase;padding:4px 5px;border-radius:6px;background:rgba(255,255,255,.05);color:#c9d8d7}.effect.positive{color:#8bd9b1;background:rgba(82,183,136,.1)}.effect.negative{color:#f19a8f;background:rgba(220,106,90,.1)}.approve{width:100%;border:1px solid rgba(213,162,74,.36);background:rgba(213,162,74,.09);color:var(--gold2);border-radius:8px;padding:8px 7px;font-size:9px;letter-spacing:.9px;text-transform:uppercase;font-weight:900;cursor:pointer}.approve:hover{background:rgba(213,162,74,.18)}.approve:disabled{opacity:.5;cursor:not-allowed}.right-bottom{padding:11px 12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:rgba(255,255,255,.025)}.action-count small{font-size:8px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);display:block}.action-count b{font-family:"Arial Narrow",Arial,sans-serif;font-size:21px}.next-btn{border:none;border-radius:9px;background:linear-gradient(135deg,var(--gold),#b97a2d);color:#201608;font-weight:900;text-transform:uppercase;letter-spacing:.8px;font-size:10px;padding:11px 12px;cursor:pointer}.next-btn:hover{filter:brightness(1.08)}
+
+    /* Premium visual layer */
+    .map-panel{background:
+      linear-gradient(135deg,rgba(4,15,20,.93),rgba(7,18,25,.82) 52%,rgba(4,13,18,.95)),
+      url('assets/fields.jpg') center/cover no-repeat}
+    .map-panel::before{background:
+      linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),
+      linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+      radial-gradient(circle at 16% 78%,rgba(213,162,74,.19),transparent 24%);
+      background-size:36px 36px,36px 36px,auto;mix-blend-mode:screen}
+    .map-panel::after{background:
+      linear-gradient(180deg,rgba(2,10,14,.34),rgba(2,10,14,.18) 42%,rgba(2,10,14,.58)),
+      radial-gradient(circle at 48% 45%,transparent 0 42%,rgba(3,12,17,.58) 100%)}
+    .node-visual{position:relative;height:158px;overflow:hidden;border-bottom:1px solid var(--line);background:#071018}
+    .node-visual img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.1) brightness(.65);transform:scale(1.03);transition:opacity .28s ease,transform .45s ease}
+    .node-visual:hover img{transform:scale(1.08)}
+    .node-visual::after{content:"";position:absolute;inset:0;background:
+      linear-gradient(180deg,rgba(3,12,17,.05),rgba(3,12,17,.82)),
+      linear-gradient(90deg,rgba(213,162,74,.11),transparent 46%);pointer-events:none}
+    .node-visual::before{content:"";position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(180deg,transparent 0 5px,rgba(255,255,255,.025) 6px);mix-blend-mode:screen;pointer-events:none}
+    .node-visual-meta{position:absolute;z-index:3;left:13px;right:13px;bottom:11px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+    .node-visual-meta b{font-family:"Arial Narrow",Arial,sans-serif;font-size:17px;letter-spacing:1px;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+    .node-visual-meta small{font-size:8px;line-height:1.35;text-transform:uppercase;letter-spacing:1.2px;color:rgba(244,234,211,.84);text-align:right}
+    .visual-chip{position:absolute;top:10px;left:10px;z-index:3;padding:5px 7px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:rgba(4,14,20,.62);backdrop-filter:blur(8px);font-size:8px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--gold2)}
+    .intro .modal-hero{min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;background:
+      linear-gradient(180deg,rgba(5,16,22,.14),rgba(5,16,22,.9)),
+      linear-gradient(90deg,rgba(7,16,24,.84),rgba(7,16,24,.22)),
+      url('assets/fields.jpg') center 48%/cover no-repeat}
+    .intro .modal-hero small,.intro .modal-hero h2,.intro .modal-hero p{position:relative;z-index:2}
+    .visual-credit-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .visual-credit{border:1px solid var(--line);border-radius:12px;padding:11px;background:rgba(255,255,255,.026)}
+    .visual-credit b{display:block;font-size:11px;line-height:1.25;text-transform:uppercase;letter-spacing:.55px;color:var(--cream)}
+    .visual-credit span{display:block;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.45}
+    .visual-credit a{color:var(--gold2);font-size:9px;line-height:1.4;text-decoration:none}
+    .visual-credit a:hover{text-decoration:underline}
+    .credit-note{font-size:10px;color:var(--muted);line-height:1.55;margin:0 0 11px}
+
+    .modal-backdrop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.73);backdrop-filter:blur(8px);z-index:100}.modal-backdrop.open{display:flex}.modal{width:min(860px,100%);max-height:min(880px,94vh);overflow:auto;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:linear-gradient(145deg,#11232d,#091720);box-shadow:0 30px 110px rgba(0,0,0,.65)}.modal-hero{padding:22px 24px 18px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,rgba(213,162,74,.16),transparent 60%);position:relative}.modal-hero small{color:var(--gold2);font-size:9px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.modal-hero h2{font-family:"Arial Narrow",Arial,sans-serif;font-size:36px;line-height:.98;letter-spacing:1.4px;text-transform:uppercase;margin:6px 0 8px}.modal-hero p{max-width:730px;color:#bbcfce;font-size:12px;line-height:1.65;margin:0}.close-x{position:absolute;top:16px;right:17px;width:34px;height:34px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:50%;color:var(--text);cursor:pointer}.modal-body{padding:18px 22px 22px}.event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.event-option{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:14px;padding:14px;transition:.2s}.event-option:hover{border-color:rgba(213,162,74,.45);background:rgba(213,162,74,.05);transform:translateY(-2px)}.event-option h3{font-size:12px;line-height:1.25;text-transform:uppercase;letter-spacing:.6px;margin:0 0 7px}.event-option p{font-size:10px;color:var(--muted);line-height:1.52;min-height:76px;margin:0 0 8px}.event-option button{width:100%;border:1px solid rgba(213,162,74,.4);background:rgba(213,162,74,.11);color:var(--gold2);border-radius:8px;padding:10px 8px;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.9px;cursor:pointer}.event-option button:hover{background:rgba(213,162,74,.2)}
+    .intro .modal{width:min(940px,100%)}.intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.intro h3{font-family:"Arial Narrow",Arial,sans-serif;font-size:21px;letter-spacing:1px;text-transform:uppercase;margin:0 0 8px}.intro p,.intro li{font-size:11px;color:var(--muted);line-height:1.6}.intro ul{padding-left:17px}.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.mode{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:12px;padding:12px;cursor:pointer;transition:.2s}.mode.selected{border-color:rgba(213,162,74,.65);background:rgba(213,162,74,.1)}.mode b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.65px}.mode small{display:block;color:var(--muted);font-size:9px;line-height:1.45;margin-top:4px}.intro-footer{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-top:16px}.intro-footer span{color:var(--muted);font-size:10px;line-height:1.45}.intro-footer button{min-width:170px}
+    .report-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:16px}.score-big{padding:18px;border:1px solid rgba(213,162,74,.25);border-radius:14px;background:rgba(213,162,74,.08);text-align:center}.score-big small{text-transform:uppercase;color:var(--gold2);font-size:9px;letter-spacing:1.4px;font-weight:900}.score-big b{display:block;font-family:"Arial Narrow",Arial,sans-serif;font-size:76px;line-height:.95;margin:6px}.score-big span{font-family:"Arial Narrow",Arial,sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:1px}.report-list{display:grid;gap:6px}.report-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:11px}.report-row b{font-family:"Arial Narrow",Arial,sans-serif;font-size:17px}.score-note{font-size:11px;color:var(--muted);line-height:1.6}.report-buttons{display:flex;gap:8px;margin-top:14px}
+    .toast{position:fixed;left:50%;bottom:23px;transform:translate(-50%,18px);opacity:0;pointer-events:none;z-index:120;padding:11px 14px;border:1px solid rgba(255,255,255,.15);border-radius:10px;background:rgba(8,20,27,.95);box-shadow:var(--shadow);font-size:11px;color:#dce9e7;transition:.27s}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .disclaimer{position:fixed;bottom:6px;right:10px;color:rgba(255,255,255,.25);font-size:8px;letter-spacing:.6px;z-index:10}
+    @keyframes pulse{0%,100%{transform:scale(.86);opacity:.4}50%{transform:scale(1.2);opacity:.12}}@keyframes dash{to{stroke-dashoffset:-380}}
+    @media(max-width:1180px){.main{grid-template-columns:225px minmax(480px,1fr) 315px}.topbar{grid-template-columns:1fr auto 1fr}.title{font-size:20px}.center{grid-template-rows:minmax(430px,1fr) 220px}.timeline,.log{height:220px}}
+    @media(max-width:980px){.topbar{grid-template-columns:1fr auto}.phase{display:none}.main{grid-template-columns:1fr;padding:10px}.left{order:2}.center{order:1}.right{order:3}.metric-list{display:grid;grid-template-columns:repeat(4,1fr)}.mission{display:none}.budget-card{margin-top:8px}.right{min-height:620px}.disclaimer{display:none}}
+    @media(max-width:700px){.top-actions .text-btn{display:none}.node-visual{height:138px}.title{font-size:18px}.brand-mark{width:36px;height:36px}.main{gap:10px}.center{grid-template-rows:460px auto}.ops-strip{grid-template-columns:1fr}.timeline,.log{height:210px}.metric-list{grid-template-columns:repeat(2,1fr)}.event-grid,.intro-grid,.report-grid{grid-template-columns:1fr}.event-option p{min-height:auto}.modal-hero h2{font-size:30px}.map-badges{display:none}.map-title h1{font-size:23px}.map-overlay{bottom:10px;left:10px}.turn-card{padding:7px 9px}.weather{display:none}}
+
+    .lang-switch{display:flex;align-items:center;padding:3px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.035);gap:2px}.lang-btn{min-width:31px;height:30px;border:0;border-radius:7px;background:transparent;color:var(--muted);cursor:pointer;font-size:10px;font-weight:900;letter-spacing:.8px;transition:.2s}.lang-btn:hover{color:var(--text);background:rgba(255,255,255,.06)}.lang-btn.active{background:linear-gradient(135deg,rgba(213,162,74,.28),rgba(213,162,74,.12));color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(213,162,74,.35)}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M31 55V13M31 18c-9-6-17-6-23-5 3 9 9 15 23 15M32 26c9-7 17-7 24-6-3 9-10 15-24 15M31 36c-8-5-15-5-21-4 3 8 9 13 21 13" fill="none" stroke="#f0cd7d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div><div class="eyebrow">Interactive food industry academy</div><div class="title">Malto 100% Italiano <span>— The Brewery Challenge</span></div></div>
+    </div>
+    <div class="phase"><div class="phase-index" id="phaseIndex">01</div><div class="phase-copy"><b id="phaseLabel">Pianificazione agricola</b><span id="phaseMonth">Gennaio · Settimana operativa 1/12</span></div></div>
+    <div class="top-actions">
+      <div class="lang-switch" role="group" aria-label="Language selector"><button class="lang-btn active" data-lang="it" onclick="switchLanguage('it')" type="button">IT</button><button class="lang-btn" data-lang="en" onclick="switchLanguage('en')" type="button">EN</button></div>
+      <button class="text-btn" onclick="openIntro()">Briefing</button>
+      <button class="text-btn" onclick="openCredits()">Visual credits</button>
+      <button class="icon-btn" onclick="saveGame()" aria-label="Salva partita" title="Salva partita">↧</button>
+      <button class="icon-btn" onclick="resetGame()" aria-label="Ricomincia" title="Ricomincia">↻</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <aside class="panel left">
+      <div class="panel-head"><h2>Control deck</h2><small>Live KPI</small></div>
+      <div class="budget-card"><small>Capitale disponibile</small><strong id="budget">€ 7,8 M</strong><p>Budget residuo per investimenti, interventi correttivi e risposta agli imprevisti.</p></div>
+      <div class="metric-list" id="metricList"></div>
+      <div class="mission">
+        <h3>Mandato operativo</h3>
+        <ul>
+          <li>Preservare qualità del malto e continuità produttiva.</li>
+          <li>Non esaurire la riserva idrica della filiera.</li>
+          <li>Rafforzare tracciabilità e resilienza climatica.</li>
+          <li>Chiudere l'anno con budget positivo e reputazione solida.</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="center">
+      <div class="panel map-panel">
+        <div class="map-head">
+          <div class="map-title"><small>Filiera brassicola nazionale · Operational map</small><h1>Digital twin della filiera</h1><p>Seleziona un nodo per approvare interventi e investimenti.</p></div>
+          <div class="map-badges"><div class="badge"><span class="dot"></span> Sistema online</div><div class="badge"><span class="dot warn"></span> Stress idrico moderato</div></div>
+        </div>
+        <svg class="map-svg" viewBox="0 0 940 600" role="img" aria-label="Mappa gestionale della filiera brassicola">
+          <defs>
+            <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a3b38" stop-opacity=".5"/><stop offset="1" stop-color="#15272e" stop-opacity=".12"/></linearGradient>
+            <linearGradient id="water" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f738d" stop-opacity=".45"/><stop offset="1" stop-color="#2f738d" stop-opacity=".04"/></linearGradient>
+          </defs>
+          <path class="map-shape" fill="url(#land)" d="M104 178c91-83 218-94 325-60 96 31 157 4 246 40 104 42 156 140 123 229-32 88-133 135-247 129-106-5-168-48-260-37-99 12-203-1-244-81-35-67-15-154 57-220z"/>
+          <path class="water-shape" fill="url(#water)" d="M724 112c31 48 64 99 59 164-5 56-42 84-47 135-4 45 20 78 46 113l67 0V83z"/>
+          <path class="water-shape" fill="url(#water)" d="M54 505c104-23 168-4 243 21 91 30 161 47 247 22 57-17 111-42 170-41l76 57H54z"/>
+          <g opacity=".82"><path class="field-lines" d="M115 227l190-44M110 250l209-48M116 275l210-49M129 300l203-47M144 326l191-43"/><path class="field-lines" d="M187 192l-16 133M220 184l-15 134M253 177l-12 133M286 179l-12 123"/></g>
+          <text class="map-label" x="118" y="364">DISTRETTI AGRICOLI</text><text class="map-small" x="119" y="380">ORZO DISTICO · CAMPI PILOTA · DSS</text>
+          <text class="map-label" x="714" y="472">ADRIATICO</text><text class="map-small" x="714" y="488">ROTTE LOGISTICHE</text>
+          <path class="route" d="M248 251 C365 208 434 246 504 296 S640 382 728 412"/><path class="route secondary" d="M248 251 C360 308 374 366 460 409 S624 426 728 412"/><path class="route" d="M504 296 C582 246 671 229 766 260"/><path class="route secondary" d="M504 296 C543 359 536 419 590 476"/><path class="route" d="M504 296 C467 206 520 176 596 153"/><path class="route secondary" d="M460 409 C511 373 576 335 632 347"/>
+          <g class="node selected" data-node="fields" transform="translate(248 251)" onclick="selectNode('fields')"><circle class="pulse" r="43"/><circle class="outer" r="27"/><circle class="ring" r="34"/><text class="symbol" text-anchor="middle" y="6">01</text><text text-anchor="middle" y="55">Distretti orzo</text><text class="sub" text-anchor="middle" y="68">Campus Peroni</text></g>
+          <g class="node" data-node="malting" transform="translate(504 296)" onclick="selectNode('malting')"><circle class="pulse" r="43"/><circle class="outer" r="27"/><circle class="ring" r="34"/><text class="symbol" text-anchor="middle" y="6">02</text><text text-anchor="middle" y="55">Malteria SAPLO</text><text class="sub" text-anchor="middle" y="68">Pomezia</text></g>
+          <g class="node" data-node="bari" transform="translate(728 412)" onclick="selectNode('bari')"><circle class="pulse" r="43"/><circle class="outer" r="27"/><circle class="ring" r="34"/><text class="symbol" text-anchor="middle" y="6">03</text><text text-anchor="middle" y="55">Stabilimento</text><text class="sub" text-anchor="middle" y="68">Bari</text></g>
+          <g class="node" data-node="water" transform="translate(766 260)" onclick="selectNode('water')"><circle class="pulse" r="43"/><circle class="outer" r="27"/><circle class="ring" r="34"/><text class="symbol" text-anchor="middle" y="6">04</text><text text-anchor="middle" y="55">Water hub</text><text class="sub" text-anchor="middle" y="68">Efficienza idrica</text></g>
+          <g class="node" data-node="ledger" transform="translate(596 153)" onclick="selectNode('ledger')"><circle class="pulse" r="43"/><circle class="outer" r="27"/><circle class="ring" r="34"/><text class="symbol" text-anchor="middle" y="6">05</text><text text-anchor="middle" y="55">Ledger room</text><text class="sub" text-anchor="middle" y="68">Blockchain</text></g>
+          <g class="node" data-node="logistics" transform="translate(460 409)" onclick="selectNode('logistics')"><circle class="pulse" r="43"/><circle class="outer" r="27"/><circle class="ring" r="34"/><text class="symbol" text-anchor="middle" y="6">06</text><text text-anchor="middle" y="55">Logistics hub</text><text class="sub" text-anchor="middle" y="68">Rete nazionale</text></g>
+          <g class="node" data-node="portfolio" transform="translate(632 347)" onclick="selectNode('portfolio')"><circle class="pulse" r="43"/><circle class="outer" r="27"/><circle class="ring" r="34"/><text class="symbol" text-anchor="middle" y="6">07</text><text text-anchor="middle" y="55">Portfolio room</text><text class="sub" text-anchor="middle" y="68">0.0 · mercato</text></g>
+        </svg>
+        <div class="map-overlay"><div class="turn-card"><small>Turno operativo</small><b id="turnOverlay">01 / 12</b></div><div class="turn-card weather"><small>Forecast</small><b id="weatherLabel">Piogge regolari</b></div></div>
+      </div>
+      <div class="ops-strip">
+        <div class="panel timeline"><div class="panel-head"><h3>Calendario filiera</h3><small>12 fasi</small></div><div class="timeline-inner" id="timeline"></div></div>
+        <div class="panel log"><div class="panel-head"><h3>Registro decisioni</h3><small>Live feed</small></div><div class="log-list" id="logList"></div></div>
+      </div>
+    </section>
+
+    <aside class="panel right">
+      <div class="node-visual"><img id="nodePhoto" src="assets/fields.jpg" alt="Paesaggio agricolo di riferimento"><div class="visual-chip">Reference visual · non official</div><div class="node-visual-meta"><b id="nodePhotoTitle">Agricultural districts</b><small id="nodePhotoLabel">Orzo · resilienza climatica</small></div></div>
+      <div class="node-summary"><div class="node-kicker" id="nodeKicker">Nodo agricolo · strategia</div><h2 id="nodeTitle">Distretti orzo</h2><p id="nodeDesc">Gestisci resilienza dei campi, qualità della materia prima e stabilità dei rapporti con gli agricoltori.</p></div>
+      <div class="capacity-row" id="capacityRow"></div>
+      <div class="action-area"><h3>Decisioni disponibili</h3><div id="actionList"></div></div>
+      <div class="right-bottom"><div class="action-count"><small>Capacità decisionale del turno</small><b id="actionCount">0 / 2</b></div><button class="next-btn" onclick="advanceTurn()">Chiudi turno →</button></div>
+    </aside>
+  </main>
+</div>
+<div class="disclaimer">Concept prototype · not an official Birra Peroni product · reference imagery credited in interface</div>
+<div class="toast" id="toast"></div>
+
+<div class="modal-backdrop intro open" id="introModal">
+  <div class="modal">
+    <div class="modal-hero"><small>Corporate learning simulator · concept prototype</small><h2>Dirigi una filiera brassicola italiana sotto pressione</h2><p>Non ci sono domande a risposta multipla. Ogni decisione interviene sul digital twin della filiera: campi, malteria, stabilimento, acqua, logistica, tracciabilità e portfolio. Gli effetti si accumulano nel tempo.</p></div>
+    <div class="modal-body intro-grid">
+      <div><h3>Mandato del consiglio operativo</h3><p>Hai dodici turni per portare la filiera dalla pianificazione agricola alla revisione annuale. La qualità non basta: devi preservare risorsa idrica, affidabilità degli impianti, fiducia degli agricoltori, tracciabilità e reputazione.</p><ul><li>Approva al massimo due decisioni per turno.</li><li>Valuta gli effetti immediati e quelli ricorrenti.</li><li>Rispondi agli alert con interventi gestionali, non con quiz.</li><li>Evita di risolvere ogni problema soltanto aumentando i costi.</li></ul></div>
+      <div><h3>Scegli il livello</h3><div class="mode-grid"><div class="mode selected" data-mode="pcto" onclick="chooseMode('pcto')"><b>PCTO Academy</b><small>Bilanciamento accessibile. Ideale per studenti e orientamento alle professioni.</small></div><div class="mode" data-mode="corporate" onclick="chooseMode('corporate')"><b>Operations Room</b><small>Margini più stretti e imprevisti più severi. Ideale per team aziendali.</small></div></div><div class="intro-footer"><span>La demo è indipendente e utilizza esclusivamente una ricostruzione concettuale della filiera.</span><button class="primary-btn" onclick="startGame()">Apri la control room</button></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="eventModal"><div class="modal"><div class="modal-hero"><small id="eventKicker">Operational alert</small><h2 id="eventTitle"></h2><p id="eventDesc"></p></div><div class="modal-body"><div class="event-grid" id="eventOptions"></div></div></div></div>
+<div class="modal-backdrop" id="reportModal"><div class="modal"><div class="modal-hero"><small>Board review · fine esercizio</small><h2>Report della filiera</h2><p>Il risultato finale misura l'equilibrio costruito durante l'anno. Nessun singolo KPI può compensare il collasso di un'altra area critica.</p></div><div class="modal-body" id="reportBody"></div></div></div>
+<div class="modal-backdrop" id="creditsModal"><div class="modal"><div class="modal-hero"><button class="close-x" onclick="document.getElementById('creditsModal').classList.remove('open')">×</button><small>Visual layer · credits & licensing</small><h2>Reference imagery</h2><p>Le fotografie servono esclusivamente a costruire l'atmosfera gestionale della demo. Non raffigurano necessariamente siti, stabilimenti o asset di Birra Peroni.</p></div><div class="modal-body"><p class="credit-note">Asset locali inclusi nel pacchetto per garantire una pubblicazione autonoma su GitHub Pages. Le immagini sono state ritagliate e trattate cromaticamente nell'interfaccia.</p><div class="visual-credit-list">
+<div class="visual-credit"><b>Barley field</b><span>Gilles San Martin · CC BY-SA 2.0</span><a href="https://commons.wikimedia.org/wiki/File:Barley_field_(31244990104).jpg" target="_blank" rel="noopener">Wikimedia Commons source ↗</a></div>
+<div class="visual-credit"><b>Brewery interior</b><span>Friman · Public domain</span><a href="https://commons.wikimedia.org/wiki/File:Brewery-nogne-o.jpg" target="_blank" rel="noopener">Wikimedia Commons source ↗</a></div>
+<div class="visual-credit"><b>Stainless steel tanks</b><span>Tomas Eriksson · CC BY-SA 3.0</span><a href="https://commons.wikimedia.org/wiki/File:Winery_with_fermentation_tanks.jpg" target="_blank" rel="noopener">Wikimedia Commons source ↗</a></div>
+<div class="visual-credit"><b>Industrial water pipes</b><span>Benoit Brummer / Trougnouf · CC BY 4.0</span><a href="https://commons.wikimedia.org/wiki/File:Pipes_in_the_water_treatment_plant_of_an_abandoned_steel_factory_in_Oupeye,_Belgium_(DSCF3276).jpg" target="_blank" rel="noopener">Wikimedia Commons source ↗</a></div>
+<div class="visual-credit"><b>Container loading</b><span>Goterrestrial · CC BY 4.0</span><a href="https://commons.wikimedia.org/wiki/File:Container_loading_with_forklift_at_warehouse_in_Thailand.jpg" target="_blank" rel="noopener">Wikimedia Commons source ↗</a></div>
+<div class="visual-credit"><b>Warehouse loading dock</b><span>Jandrinov · Public domain</span><a href="https://commons.wikimedia.org/wiki/File:Warehouse_Loading_Dock.JPG" target="_blank" rel="noopener">Wikimedia Commons source ↗</a></div>
+</div></div></div></div>
+
+<script>
+const translations={
+  "Malto 100% Italiano": "100% Italian Malt",
+  "Capitale disponibile": "Available capital",
+  "Budget residuo per investimenti, interventi correttivi e risposta agli imprevisti.": "Remaining budget for investments, corrective actions and response to unexpected events.",
+  "Mandato operativo": "Operational mandate",
+  "Preservare qualità del malto e continuità produttiva.": "Preserve malt quality and production continuity.",
+  "Non esaurire la riserva idrica della filiera.": "Do not deplete the supply chain water reserve.",
+  "Rafforzare tracciabilità e resilienza climatica.": "Strengthen traceability and climate resilience.",
+  "Chiudere l'anno con budget positivo e reputazione solida.": "Close the year with a positive budget and a solid reputation.",
+  "Filiera brassicola nazionale · Operational map": "National brewing supply chain · Operational map",
+  "Digital twin della filiera": "Supply-chain digital twin",
+  "Seleziona un nodo per approvare interventi e investimenti.": "Select a node to approve actions and investments.",
+  "Sistema online": "System online",
+  "Stress idrico moderato": "Moderate water stress",
+  "DISTRETTI AGRICOLI": "AGRICULTURAL DISTRICTS",
+  "ORZO DISTICO · CAMPI PILOTA · DSS": "TWO-ROW BARLEY · PILOT FIELDS · DSS",
+  "ADRIATICO": "ADRIATIC SEA",
+  "ROTTE LOGISTICHE": "LOGISTICS ROUTES",
+  "Distretti orzo": "Barley districts",
+  "Stabilimento": "Plant",
+  "Efficienza idrica": "Water efficiency",
+  "Rete nazionale": "National network",
+  "0.0 · mercato": "0.0 · market",
+  "Turno operativo": "Operational turn",
+  "Calendario filiera": "Supply-chain calendar",
+  "12 fasi": "12 phases",
+  "Registro decisioni": "Decision log",
+  "Orzo · resilienza climatica": "Barley · climate resilience",
+  "Nodo agricolo · strategia": "Agricultural node · strategy",
+  "Gestisci resilienza dei campi, qualità della materia prima e stabilità dei rapporti con gli agricoltori.": "Manage field resilience, raw-material quality and the stability of relationships with farmers.",
+  "Decisioni disponibili": "Available decisions",
+  "Capacità decisionale del turno": "Decision capacity this turn",
+  "Chiudi turno →": "Close turn →",
+  "Dirigi una filiera brassicola italiana sotto pressione": "Manage an Italian brewing supply chain under pressure",
+  "Non ci sono domande a risposta multipla. Ogni decisione interviene sul digital twin della filiera: campi, malteria, stabilimento, acqua, logistica, tracciabilità e portfolio. Gli effetti si accumulano nel tempo.": "There are no multiple-choice questions. Every decision changes the supply-chain digital twin: fields, malthouse, plant, water, logistics, traceability and portfolio. Effects accumulate over time.",
+  "Mandato del consiglio operativo": "Operations board mandate",
+  "Hai dodici turni per portare la filiera dalla pianificazione agricola alla revisione annuale. La qualità non basta: devi preservare risorsa idrica, affidabilità degli impianti, fiducia degli agricoltori, tracciabilità e reputazione.": "You have twelve turns to guide the supply chain from agricultural planning to the annual review. Quality alone is not enough: you must preserve water resources, plant reliability, farmer confidence, traceability and reputation.",
+  "Approva al massimo due decisioni per turno.": "Approve no more than two decisions per turn.",
+  "Valuta gli effetti immediati e quelli ricorrenti.": "Assess both immediate and recurring effects.",
+  "Rispondi agli alert con interventi gestionali, non con quiz.": "Respond to alerts with management actions, not quizzes.",
+  "Evita di risolvere ogni problema soltanto aumentando i costi.": "Avoid solving every problem simply by increasing expenditure.",
+  "Scegli il livello": "Choose level",
+  "Bilanciamento accessibile. Ideale per studenti e orientamento alle professioni.": "Accessible balance. Ideal for students and career orientation.",
+  "Margini più stretti e imprevisti più severi. Ideale per team aziendali.": "Tighter margins and more severe disruptions. Ideal for corporate teams.",
+  "La demo è indipendente e utilizza esclusivamente una ricostruzione concettuale della filiera.": "This independent demo uses a conceptual reconstruction of the supply chain only.",
+  "Apri la control room": "Open control room",
+  "Board review · fine esercizio": "Board review · year-end",
+  "Report della filiera": "Supply-chain report",
+  "Il risultato finale misura l'equilibrio costruito durante l'anno. Nessun singolo KPI può compensare il collasso di un'altra area critica.": "The final result measures the balance built throughout the year. No single KPI can compensate for the collapse of another critical area.",
+  "Le fotografie servono esclusivamente a costruire l'atmosfera gestionale della demo. Non raffigurano necessariamente siti, stabilimenti o asset di Birra Peroni.": "The photographs are used exclusively to create the management atmosphere of the demo. They do not necessarily depict Birra Peroni sites, plants or assets.",
+  "Asset locali inclusi nel pacchetto per garantire una pubblicazione autonoma su GitHub Pages. Le immagini sono state ritagliate e trattate cromaticamente nell'interfaccia.": "Local assets are included in the package to ensure self-contained publication on GitHub Pages. Images have been cropped and colour-treated within the interface.",
+  "Paesaggio agricolo di riferimento": "Agricultural reference landscape",
+  "Salva partita": "Save game",
+  "Ricomincia": "Restart",
+  "Filiera brassicola": "Brewing supply chain",
+  "Qualità malto": "Malt quality",
+  "Indice composito della materia prima e del processo": "Composite raw-material and process index",
+  "Riserva idrica": "Water reserve",
+  "Disponibilità e uso efficiente della risorsa": "Availability and efficient use of the resource",
+  "Efficienza energia": "Energy efficiency",
+  "Performance termica ed elettrica": "Thermal and electrical performance",
+  "Tracciabilità": "Traceability",
+  "Integrità e completezza del ledger": "Ledger integrity and completeness",
+  "Affidabilità impianto": "Plant reliability",
+  "Continuità operativa e manutenzione": "Operational continuity and maintenance",
+  "Fiducia agricoltori": "Farmer confidence",
+  "Solidità della rete di conferimento": "Strength of the supplier network",
+  "Reputazione": "Reputation",
+  "Credibilità industriale e sociale": "Industrial and social credibility",
+  "Capacità organizzativa e carico operativo": "Organisational capacity and operational workload",
+  "GEN": "JAN",
+  "MAG": "MAY",
+  "GIU": "JUN",
+  "LUG": "JUL",
+  "AGO": "AUG",
+  "SET": "SEP",
+  "OTT": "OCT",
+  "DIC": "DEC",
+  "Pianificazione agricola": "Agricultural planning",
+  "Piogge regolari": "Regular rainfall",
+  "Semina e contratti": "Sowing and contracts",
+  "Finestra stabile": "Stable window",
+  "Crescita vegetativa": "Vegetative growth",
+  "Umidità in calo": "Declining moisture",
+  "Stress climatico": "Climate stress",
+  "Siccità moderata": "Moderate drought",
+  "Pre-raccolta": "Pre-harvest",
+  "Picco termico": "Heat peak",
+  "Raccolta orzo": "Barley harvest",
+  "Temporali localizzati": "Localised storms",
+  "Conferimento": "Delivery",
+  "Caldo intenso": "Intense heat",
+  "Maltazione": "Malting",
+  "Domanda energetica alta": "High energy demand",
+  "Produzione": "Production",
+  "Stress rete idrica": "Water-network stress",
+  "Distribuzione": "Distribution",
+  "Traffico logistico": "Logistics traffic",
+  "Domanda dinamica": "Dynamic demand",
+  "Chiusura esercizio": "Year-end close",
+  "Conferimento · trasformazione": "Delivery · processing",
+  "Pomezia · trasformazione": "Pomezia · processing",
+  "Coordina conferimento, stoccaggio e curva di maltazione. La velocità non deve erodere la qualità.": "Coordinate delivery, storage and the malting curve. Speed must not erode quality.",
+  "Linea": "Line",
+  "attiva": "active",
+  "Scarti": "Waste",
+  "Processi · performance": "Processes · performance",
+  "Sito industriale · Bari": "Industrial site · Bari",
+  "Bilancia produzione, manutenzione, sicurezza e performance ambientale del sito produttivo.": "Balance production, maintenance, safety and the environmental performance of the production site.",
+  "Turni": "Shifts",
+  "Recupero · continuità": "Recovery · continuity",
+  "Proteggi la risorsa idrica lungo il ciclo produttivo e riduci la vulnerabilità ai periodi di scarsità.": "Protect water resources throughout the production cycle and reduce vulnerability during periods of scarcity.",
+  "Riserva": "Reserve",
+  "Recupero": "Recovery",
+  "medio": "medium",
+  "Dati · tracciabilità": "Data · traceability",
+  "Rafforza la tracciabilità del malto italiano, individua dati mancanti e previeni blocchi di filiera.": "Strengthen Italian malt traceability, identify missing data and prevent supply-chain bottlenecks.",
+  "Integrità": "Integrity",
+  "Rotte · buffer · consegne": "Routes · buffers · deliveries",
+  "Muovi materie prime e prodotto finito senza saturare nodi critici o aumentare inutilmente le emissioni.": "Move raw materials and finished products without saturating critical nodes or unnecessarily increasing emissions.",
+  "Rotte": "Routes",
+  "Saturazione": "Saturation",
+  "Ritardi": "Delays",
+  "bassi": "low",
+  "Forecast · 0.0 · responsabilità": "Forecast · 0.0 · responsibility",
+  "Pianifica il portafoglio, incluso il segmento 0.0, mantenendo coerenza industriale e comunicazione responsabile.": "Plan the portfolio, including the 0.0 segment, while maintaining industrial coherence and responsible communication.",
+  "in crescita": "growing",
+  "Rischio": "Risk",
+  "basso": "low",
+  "Ettari monitorati": "Monitored hectares",
+  "Rischio meteo": "Weather risk",
+  "Qualità attesa": "Expected quality",
+  "Attivare DSS agronomico": "Activate agronomic DSS",
+  "Estendi monitoraggio meteo, umidità e supporto alle decisioni nei distretti più esposti.": "Extend weather and moisture monitoring and decision support in the most exposed districts.",
+  "Protocollo agricoltura rigenerativa": "Regenerative agriculture protocol",
+  "Avvia rotazioni, copertura del suolo e sperimentazione con un gruppo pilota di conferitori.": "Launch crop rotations, soil cover and trials with a pilot group of suppliers.",
+  "Task force tecnici di campo": "Field technician task force",
+  "Aumenta il presidio operativo durante le fasi critiche della campagna cerealicola.": "Increase operational presence during the critical stages of the cereal campaign.",
+  "Premio qualità ai conferitori": "Supplier quality premium",
+  "Rafforza la rete agricola premiando stabilità qualitativa e corretta rendicontazione.": "Strengthen the agricultural network by rewarding quality stability and accurate reporting.",
+  "Ottimizzare curva di maltazione": "Optimise malting curve",
+  "Riduci oscillazioni di processo con controllo più preciso delle fasi termiche.": "Reduce process fluctuations through more precise control of thermal phases.",
+  "Buffer di stoccaggio dedicato": "Dedicated storage buffer",
+  "Evita miscelazioni affrettate e gestisci separatamente i lotti più vulnerabili.": "Avoid rushed blending and manage the most vulnerable batches separately.",
+  "Quarantena lotti anomali": "Quarantine anomalous batches",
+  "Isola partite sospette prima della lavorazione. Riduce il rischio ma rallenta i flussi.": "Isolate suspicious batches before processing. This reduces risk but slows flows.",
+  "Manutenzione preventiva linee": "Preventive line maintenance",
+  "Intervieni prima del picco di conferimento e riduci il rischio di fermi imprevisti.": "Intervene before peak delivery and reduce the risk of unexpected downtime.",
+  "Revamping efficienza termica": "Thermal-efficiency revamp",
+  "Riduci il carico termico della produzione con un intervento strutturale.": "Reduce the thermal load of production through a structural intervention.",
+  "Sala controllo OEE": "OEE control room",
+  "Integra allarmi, manutenzione e pianificazione turni per ridurre micro-fermate.": "Integrate alarms, maintenance and shift planning to reduce micro-stoppages.",
+  "Ribilanciare i turni produttivi": "Rebalance production shifts",
+  "Sposta parte del carico fuori dalle ore critiche. Migliora l’energia ma affatica i team.": "Move part of the load outside critical hours. This improves energy performance but strains teams.",
+  "Stand-down operativo sicurezza": "Operational safety stand-down",
+  "Ferma temporaneamente una linea per verifiche, riallineamento e manutenzione rapida.": "Temporarily stop a line for checks, realignment and rapid maintenance.",
+  "Recupero acque di processo": "Process-water recovery",
+  "Aumenta riuso interno e riduce il prelievo nei passaggi compatibili.": "Increase internal reuse and reduce abstraction in compatible stages.",
+  "Audit perdite e contatori": "Leak and meter audit",
+  "Mappa dispersioni e variazioni anomale con interventi rapidi a priorità.": "Map losses and anomalous variations through rapid priority interventions.",
+  "Piano idrico di emergenza": "Emergency water plan",
+  "Riduce temporaneamente i consumi non essenziali. Protegge la riserva ma limita flessibilità.": "Temporarily reduce non-essential consumption. This protects the reserve but limits flexibility.",
+  "Tavolo territoriale sull’acqua": "Territorial water roundtable",
+  "Coordina confronto con stakeholder e filiera per prevenire misure frammentate.": "Coordinate dialogue with stakeholders and the supply chain to prevent fragmented measures.",
+  "Audit integrità dei batch": "Batch-integrity audit",
+  "Verifica completezza delle registrazioni e risolve incoerenze prima della distribuzione.": "Verify record completeness and resolve inconsistencies before distribution.",
+  "Rende visibile al pubblico la storia del malto italiano con una interfaccia semplice.": "Make the story of Italian malt visible to the public through a simple interface.",
+  "API conferitori e malteria": "Supplier and malthouse API",
+  "Collega dati di campo, conferimento e trasformazione riducendo errori manuali.": "Connect field, delivery and processing data while reducing manual errors.",
+  "Hardening della piattaforma": "Platform hardening",
+  "Rafforza continuità e sicurezza del sistema di tracciabilità.": "Strengthen the continuity and security of the traceability system.",
+  "Riprogettare rotte nazionali": "Redesign national routes",
+  "Riduce colli di bottiglia e chilometri improduttivi nella rete di trasporto.": "Reduce bottlenecks and unproductive kilometres in the transport network.",
+  "Scorte di sicurezza mirate": "Targeted safety stocks",
+  "Crea buffer minimi nei nodi più esposti senza immobilizzare eccessivo capitale.": "Create minimum buffers at the most exposed nodes without tying up excessive capital.",
+  "Slot intermodali prioritari": "Priority intermodal slots",
+  "Sposta parte dei volumi su soluzioni meno vulnerabili al traffico stradale.": "Shift part of the volumes to solutions less vulnerable to road traffic.",
+  "Trasporto espresso selettivo": "Selective express transport",
+  "Sblocca una criticità urgente, ma aumenta costi ed efficienza ambientale peggiora.": "Resolve an urgent bottleneck, but costs increase and environmental efficiency worsens.",
+  "Allocare capacità alla linea 0.0": "Allocate capacity to the 0.0 line",
+  "Aumenta flessibilità del portafoglio analcolico con una pianificazione dedicata.": "Increase the flexibility of the alcohol-free portfolio through dedicated planning.",
+  "Framework comunicazione responsabile": "Responsible-communication framework",
+  "Allinea campagne, retail e attivazioni con linee guida chiare e verificabili.": "Align campaigns, retail and activations with clear, verifiable guidelines.",
+  "Integra dati commerciali per ridurre oscillazioni di produzione e scorte.": "Integrate commercial data to reduce production and stock fluctuations.",
+  "Experience 0.0 ad alta visibilità": "High-visibility 0.0 experience",
+  "Progetta una attivazione premium sul segmento analcolico, con presidio reputazionale rigoroso.": "Design a premium activation for the alcohol-free segment with rigorous reputation safeguards.",
+  "Agricultural alert · contratti": "Agricultural alert · contracts",
+  "La rete agricola chiede maggiore certezza": "The agricultural network requests greater certainty",
+  "Una parte dei conferitori segnala costi crescenti e condizioni climatiche meno prevedibili. Una risposta tardiva ridurrebbe la qualità disponibile al momento della raccolta.": "Some suppliers report rising costs and less predictable climate conditions. A delayed response would reduce the quality available at harvest time.",
+  "Accordo premiale pluriennale": "Multi-year premium agreement",
+  "Premia qualità e dati di campo. Costa di più oggi, ma stabilizza conferimento e fiducia.": "Reward quality and field data. It costs more today but stabilises deliveries and confidence.",
+  "Supporto tecnico mirato": "Targeted technical support",
+  "Concentra tecnici e strumenti nei distretti più vulnerabili senza modificare tutti i contratti.": "Focus technicians and tools on the most vulnerable districts without modifying all contracts.",
+  "Rinviare alla raccolta": "Postpone until harvest",
+  "Proteggi il budget nel breve termine e affronta la negoziazione soltanto a volumi noti.": "Protect the budget in the short term and negotiate only once volumes are known.",
+  "Climate alert · stress idrico": "Climate alert · water stress",
+  "Siccità anticipata nei distretti": "Early drought in the districts",
+  "Le stazioni di monitoraggio rilevano umidità del suolo in calo. L’uso indiscriminato dell’acqua protegge la resa immediata ma aumenta la vulnerabilità dell’intera filiera.": "Monitoring stations detect declining soil moisture. Indiscriminate water use protects immediate yield but increases the vulnerability of the entire supply chain.",
+  "Irrigazione di precisione": "Precision irrigation",
+  "Priorità ai campi critici, dati DSS e soglie di intervento. Richiede coordinamento, ma riduce sprechi.": "Prioritise critical fields, DSS data and intervention thresholds. Coordination is required, but waste is reduced.",
+  "Massimizzare la resa": "Maximise yield",
+  "Aumenta gli apporti idrici ovunque per difendere i volumi della campagna.": "Increase water inputs everywhere to defend campaign volumes.",
+  "Ridurre i volumi attesi": "Reduce expected volumes",
+  "Protegge la risorsa e stabilizza il sistema, accettando minore disponibilità di orzo.": "Protect the resource and stabilise the system while accepting lower barley availability.",
+  "Harvest alert · conferimento": "Harvest alert · delivery",
+  "Lotti disomogenei durante la raccolta": "Uneven batches during harvest",
+  "La campagna produce partite con parametri diversi. Una lavorazione accelerata può aumentare la disponibilità immediata, ma compromette il controllo della qualità.": "The campaign produces batches with different parameters. Accelerated processing may increase immediate availability but compromises quality control.",
+  "Segmentare i lotti": "Segment the batches",
+  "Crea buffer separati e controlli aggiuntivi prima della maltazione.": "Create separate buffers and additional checks before malting.",
+  "Miscelazione controllata": "Controlled blending",
+  "Compromesso operativo: riduci la variabilità con controlli rapidi e limiti di tolleranza.": "Operational compromise: reduce variability with rapid controls and tolerance limits.",
+  "Accelerare il flusso": "Accelerate the flow",
+  "Evita congestioni in entrata, ma aumenta il rischio di difetti nelle fasi successive.": "Avoid inbound congestion, but increase the risk of defects in subsequent phases.",
+  "Industrial alert · maltazione": "Industrial alert · malting",
+  "Picco energetico e manutenzione differita": "Energy peak and deferred maintenance",
+  "Durante la maltazione aumenta il carico termico. Un componente mostra segnali di usura e la finestra di manutenzione è limitata.": "The thermal load increases during malting. A component shows signs of wear and the maintenance window is limited.",
+  "Fermata programmata breve": "Short planned shutdown",
+  "Riduci il rischio di guasto e ricalibri i parametri. Il flusso rallenta temporaneamente.": "Reduce the risk of failure and recalibrate parameters. Flow temporarily slows down.",
+  "Proseguire a regime ridotto": "Continue at reduced capacity",
+  "Mantieni la linea attiva con monitoraggio rafforzato e minore capacità.": "Keep the line active with enhanced monitoring and lower capacity.",
+  "Spingere la produzione": "Push production",
+  "Evita rallentamenti ora, accettando un rischio elevato nelle settimane successive.": "Avoid slowdowns now while accepting high risk in the following weeks.",
+  "Utility alert · territorio": "Utility alert · territory",
+  "Limitazioni temporanee ai prelievi idrici": "Temporary water-abstraction restrictions",
+  "Il territorio entra in una fase di stress. Gli interventi già approvati fanno ora la differenza: il sistema deve decidere come garantire continuità senza scaricare il problema a valle.": "The territory enters a period of stress. Previously approved interventions now make the difference: the system must decide how to ensure continuity without shifting the problem downstream.",
+  "Ridurre carichi non essenziali": "Reduce non-essential loads",
+  "Sposta lavorazioni e utilizza il margine operativo già costruito.": "Move processes and use the operational margin already created.",
+  "Acquisto emergenziale": "Emergency purchase",
+  "Protegge la continuità di breve periodo, ma non risolve la vulnerabilità strutturale.": "Protect short-term continuity, but do not resolve structural vulnerability.",
+  "Mantenere il piano ordinario": "Maintain the ordinary plan",
+  "Evita costi immediati, ma erode rapidamente la riserva e la credibilità.": "Avoid immediate costs, but rapidly erode the reserve and credibility.",
+  "Supply chain alert · rete": "Supply-chain alert · network",
+  "Congestione logistica sulla dorsale adriatica": "Logistics congestion along the Adriatic corridor",
+  "Un blocco temporaneo aumenta i tempi di trasporto. È necessario proteggere le consegne senza compromettere il piano energetico e il budget finale.": "A temporary disruption increases transport times. Deliveries must be protected without compromising the energy plan and the final budget.",
+  "Piano intermodale": "Intermodal plan",
+  "Rialloca volumi su rotte alternative con maggiore coordinamento e minori emissioni.": "Reallocate volumes to alternative routes with greater coordination and lower emissions.",
+  "Trasporto espresso": "Express transport",
+  "Ripristina rapidamente una quota di consegne, aumentando il carico ambientale.": "Rapidly restore a share of deliveries while increasing the environmental load.",
+  "Accettare ritardi selettivi": "Accept selective delays",
+  "Mantiene il budget ma riduce l’affidabilità commerciale.": "Maintain the budget but reduce commercial reliability.",
+  "Portfolio alert · mercato": "Portfolio alert · market",
+  "La domanda 0.0 accelera prima del previsto": "0.0 demand accelerates earlier than expected",
+  "Il canale retail richiede una revisione del mix. Aumentare capacità senza pianificazione può destabilizzare produzione e qualità; restare fermi può ridurre il valore strategico del portafoglio.": "The retail channel requests a mix review. Increasing capacity without planning may destabilise production and quality; standing still may reduce the strategic value of the portfolio.",
+  "Ramp-up controllato": "Controlled ramp-up",
+  "Aumenta gradualmente la capacità con forecast dedicato e monitoraggio industriale.": "Gradually increase capacity with dedicated forecasting and industrial monitoring.",
+  "Campagna ad alta visibilità": "High-visibility campaign",
+  "Concentra risorse sull’attivazione premium, rinviando parte degli adeguamenti industriali.": "Focus resources on the premium activation while postponing some industrial adjustments.",
+  "Nessuna riallocazione": "No reallocation",
+  "Mantiene la stabilità produttiva, ma perde una finestra di sviluppo del portafoglio.": "Maintain production stability but miss a portfolio-development window.",
+  "qualità": "quality",
+  "acqua": "water",
+  "energia": "energy",
+  "affidabilità": "reliability",
+  "agricoltori": "farmers",
+  "reputazione": "reputation",
+  "effetto ricorrente": "recurring effect",
+  "criticità": "critical",
+  "solido": "robust",
+  "sotto controllo": "under control",
+  "completato": "completed",
+  "in corso": "in progress",
+  "programmato": "scheduled",
+  "investimento attivo": "investment active",
+  "limite turno raggiunto": "turn limit reached",
+  "budget insufficiente": "insufficient budget",
+  "approva intervento": "approve action",
+  "nessun costo immediato": "no immediate cost",
+  "Conferma strategia": "Confirm strategy",
+  "Filiera rigenerativa": "Regenerative supply chain",
+  "Direzione resiliente": "Resilient management",
+  "Equilibrio fragile": "Fragile balance",
+  "Sistema sotto stress": "System under stress",
+  "Hai trasformato gli interventi in un sistema coerente: resilienza agricola, disciplina industriale e reputazione si sostengono a vicenda.": "You transformed the interventions into a coherent system: agricultural resilience, industrial discipline and reputation reinforce one another.",
+  "La filiera chiude l’esercizio con una buona capacità di adattamento. Restano alcuni margini operativi da consolidare.": "The supply chain closes the year with a good capacity to adapt. Some operational margins still need to be consolidated.",
+  "Hai garantito continuità, ma alcune scelte hanno spostato il rischio da un nodo all’altro. La filiera resta vulnerabile agli shock.": "You ensured continuity, but some decisions shifted risk from one node to another. The supply chain remains vulnerable to shocks.",
+  "Le pressioni cumulative hanno superato la capacità di risposta. Occorre ricostruire priorità e investimenti strutturali.": "Cumulative pressures exceeded response capacity. Priorities and structural investments must be rebuilt.",
+  "Nuova simulazione": "New simulation",
+  "Rivedi la mappa": "Review map",
+  "Budget residuo": "Remaining budget",
+  "Interventi approvati": "Approved actions"
+};
+const ui={
+  "it": {
+    "week": "Settimana operativa",
+    "turn": "Turno",
+    "active": "attiva",
+    "approved": "Approvato",
+    "investment": "Investimento",
+    "actionApproved": "Intervento approvato",
+    "phaseOpened": "Aperta fase",
+    "alertResolved": "Alert risolto",
+    "strategySaved": "Strategia registrata",
+    "saved": "Partita salvata nel browser",
+    "restored": "Partita ripristinata",
+    "newStarted": "Nuova simulazione avviata",
+    "noCost": "nessun costo immediato",
+    "confirm": "Conferma strategia",
+    "remainingBudget": "Budget residuo",
+    "approvedActions": "Interventi approvati",
+    "lang": "Lingua impostata: italiano"
+  },
+  "en": {
+    "week": "Operational week",
+    "turn": "Turn",
+    "active": "active",
+    "approved": "Approved",
+    "investment": "Investment",
+    "actionApproved": "Action approved",
+    "phaseOpened": "Phase opened",
+    "alertResolved": "Alert resolved",
+    "strategySaved": "Strategy recorded",
+    "saved": "Game saved in the browser",
+    "restored": "Game restored",
+    "newStarted": "New simulation started",
+    "noCost": "no immediate cost",
+    "confirm": "Confirm strategy",
+    "remainingBudget": "Remaining budget",
+    "approvedActions": "Approved actions",
+    "lang": "Language set: English"
+  }
+};
+let currentLang=localStorage.getItem('breweryChallengeLang')==='en'?'en':'it';
+const trEn=(text)=>translations[text]||text;
+const tr=(text)=>currentLang==='en'?trEn(text):text;
+const uiText=(key)=>ui[currentLang][key]||key;
+const staticNodes=[];const staticAttrs=[];
+function captureStaticContent(){
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){const n=walker.currentNode;if(!n.parentElement||['SCRIPT','STYLE'].includes(n.parentElement.tagName))continue;const raw=n.nodeValue,trim=raw.trim();if(trim)staticNodes.push([n,raw,trim]);}
+  document.querySelectorAll('[title],[aria-label],[alt]').forEach(el=>['title','aria-label','alt'].forEach(a=>{if(el.hasAttribute(a))staticAttrs.push([el,a,el.getAttribute(a)])}));
+}
+function applyStaticTranslations(){
+  document.documentElement.lang=currentLang;document.title=currentLang==='en'?'100% ITALIAN MALT — The Brewery Challenge':'MALTO 100% ITALIANO — The Brewery Challenge';
+  staticNodes.forEach(([n,raw,trim])=>{if(!n.isConnected)return;const before=raw.slice(0,raw.indexOf(trim)),after=raw.slice(raw.indexOf(trim)+trim.length);n.nodeValue=before+tr(trim)+after;});
+  staticAttrs.forEach(([el,a,v])=>{if(el.isConnected)el.setAttribute(a,tr(v));});
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===currentLang));
+}
+function switchLanguage(lang){if(!['it','en'].includes(lang)||lang===currentLang)return;currentLang=lang;localStorage.setItem('breweryChallengeLang',lang);applyStaticTranslations();if(state)render();if(currentEvent&&document.getElementById('eventModal').classList.contains('open'))openEvent(currentEvent);if(document.getElementById('reportModal').classList.contains('open'))finishGame();showToast(uiText('lang'));}
+const metricDefs={quality:['Qualità malto','Indice composito della materia prima e del processo'],water:['Riserva idrica','Disponibilità e uso efficiente della risorsa'],energy:['Efficienza energia','Performance termica ed elettrica'],trace:['Tracciabilità','Integrità e completezza del ledger'],reliability:['Affidabilità impianto','Continuità operativa e manutenzione'],farmers:['Fiducia agricoltori','Solidità della rete di conferimento'],reputation:['Reputazione','Credibilità industriale e sociale'],people:['Team readiness','Capacità organizzativa e carico operativo']};
+const phases=[['GEN','Pianificazione agricola','Piogge regolari'],['FEB','Semina e contratti','Finestra stabile'],['MAR','Crescita vegetativa','Umidità in calo'],['APR','Stress climatico','Siccità moderata'],['MAG','Pre-raccolta','Picco termico'],['GIU','Raccolta orzo','Temporali localizzati'],['LUG','Conferimento','Caldo intenso'],['AGO','Maltazione','Domanda energetica alta'],['SET','Produzione','Stress rete idrica'],['OTT','Distribuzione','Traffico logistico'],['NOV','Portfolio 0.0','Domanda dinamica'],['DIC','Board review','Chiusura esercizio']];
+const nodes={
+ fields:{photo:'assets/fields.jpg',photoTitle:'Agricultural districts',photoLabel:'Orzo · resilienza climatica',kicker:'Nodo agricolo · strategia',title:'Distretti orzo',desc:'Gestisci resilienza dei campi, qualità della materia prima e stabilità dei rapporti con gli agricoltori.',caps:[['Ettari monitorati','62%'],['Rischio meteo','medio'],['Qualità attesa','74/100']]},
+ malting:{photo:'assets/malting.jpg',photoTitle:'Malting operations',photoLabel:'Conferimento · trasformazione',kicker:'Pomezia · trasformazione',title:'Malteria SAPLO',desc:'Coordina conferimento, stoccaggio e curva di maltazione. La velocità non deve erodere la qualità.',caps:[['Silos','78%'],['Linea','attiva'],['Scarti','4,2%']]},
+ bari:{photo:'assets/plant.jpg',photoTitle:'Industrial operations',photoLabel:'Processi · performance',kicker:'Sito industriale · Bari',title:'Stabilimento',desc:'Bilancia produzione, manutenzione, sicurezza e performance ambientale del sito produttivo.',caps:[['Produzione','74%'],['OEE','81%'],['Turni','3']]},
+ water:{photo:'assets/water.jpg',photoTitle:'Water infrastructure',photoLabel:'Recupero · continuità',kicker:'Utility management',title:'Water hub',desc:'Proteggi la risorsa idrica lungo il ciclo produttivo e riduci la vulnerabilità ai periodi di scarsità.',caps:[['Riserva','62%'],['Recupero','18%'],['Stress','medio']]},
+ ledger:{photo:'assets/loading.jpg',photoTitle:'Batch integrity',photoLabel:'Dati · tracciabilità',kicker:'Digital traceability',title:'Ledger room',desc:'Rafforza la tracciabilità del malto italiano, individua dati mancanti e previeni blocchi di filiera.',caps:[['Batch online','94%'],['Alert','3'],['Integrità','75/100']]},
+ logistics:{photo:'assets/logistics.jpg',photoTitle:'Distribution network',photoLabel:'Rotte · buffer · consegne',kicker:'Supply chain network',title:'Logistics hub',desc:'Muovi materie prime e prodotto finito senza saturare nodi critici o aumentare inutilmente le emissioni.',caps:[['Rotte','12'],['Saturazione','68%'],['Ritardi','bassi']]},
+ portfolio:{photo:'assets/plant.jpg',photoTitle:'Portfolio room',photoLabel:'Forecast · 0.0 · responsabilità',kicker:'Market & responsibility',title:'Portfolio room',desc:'Pianifica il portafoglio, incluso il segmento 0.0, mantenendo coerenza industriale e comunicazione responsabile.',caps:[['Forecast','+8%'],['0.0','in crescita'],['Rischio','basso']]}
+};
+const actions={
+ fields:[
+  {id:'dss',title:'Attivare DSS agronomico',cost:.48,desc:'Estendi monitoraggio meteo, umidità e supporto alle decisioni nei distretti più esposti.',effects:{water:7,quality:4,farmers:3},recurring:{water:1},once:true},
+  {id:'regen',title:'Protocollo agricoltura rigenerativa',cost:.72,desc:'Avvia rotazioni, copertura del suolo e sperimentazione con un gruppo pilota di conferitori.',effects:{farmers:7,water:4,reputation:3},recurring:{quality:1,farmers:1},once:true},
+  {id:'fieldtech',title:'Task force tecnici di campo',cost:.33,desc:'Aumenta il presidio operativo durante le fasi critiche della campagna cerealicola.',effects:{quality:4,farmers:5,people:-2},once:false},
+  {id:'premiumcontract',title:'Premio qualità ai conferitori',cost:.56,desc:'Rafforza la rete agricola premiando stabilità qualitativa e corretta rendicontazione.',effects:{quality:5,farmers:8},once:true}
+ ],
+ malting:[
+  {id:'curve',title:'Ottimizzare curva di maltazione',cost:.41,desc:'Riduci oscillazioni di processo con controllo più preciso delle fasi termiche.',effects:{quality:7,energy:3,reliability:2},once:true},
+  {id:'silos',title:'Buffer di stoccaggio dedicato',cost:.64,desc:'Evita miscelazioni affrettate e gestisci separatamente i lotti più vulnerabili.',effects:{quality:5,trace:4,reliability:3},once:true},
+  {id:'quarantine',title:'Quarantena lotti anomali',cost:.19,desc:'Isola partite sospette prima della lavorazione. Riduce il rischio ma rallenta i flussi.',effects:{quality:6,trace:3,reliability:-2},once:false},
+  {id:'maltingmaint',title:'Manutenzione preventiva linee',cost:.52,desc:'Intervieni prima del picco di conferimento e riduci il rischio di fermi imprevisti.',effects:{reliability:9,people:2},once:true}
+ ],
+ bari:[
+  {id:'thermal',title:'Revamping efficienza termica',cost:.88,desc:'Riduci il carico termico della produzione con un intervento strutturale.',effects:{energy:10,reliability:3,reputation:2},recurring:{energy:1},once:true},
+  {id:'oee',title:'Sala controllo OEE',cost:.47,desc:'Integra allarmi, manutenzione e pianificazione turni per ridurre micro-fermate.',effects:{reliability:8,people:3,energy:2},once:true},
+  {id:'shift',title:'Ribilanciare i turni produttivi',cost:.16,desc:'Sposta parte del carico fuori dalle ore critiche. Migliora l’energia ma affatica i team.',effects:{energy:4,reliability:2,people:-4},once:false},
+  {id:'safety',title:'Stand-down operativo sicurezza',cost:.22,desc:'Ferma temporaneamente una linea per verifiche, riallineamento e manutenzione rapida.',effects:{reliability:6,people:5,quality:2},once:false}
+ ],
+ water:[
+  {id:'recovery',title:'Recupero acque di processo',cost:.93,desc:'Aumenta riuso interno e riduce il prelievo nei passaggi compatibili.',effects:{water:12,energy:-2,reputation:3},recurring:{water:2},once:true},
+  {id:'leaks',title:'Audit perdite e contatori',cost:.28,desc:'Mappa dispersioni e variazioni anomale con interventi rapidi a priorità.',effects:{water:7,reliability:2},once:true},
+  {id:'watershift',title:'Piano idrico di emergenza',cost:.36,desc:'Riduce temporaneamente i consumi non essenziali. Protegge la riserva ma limita flessibilità.',effects:{water:9,reliability:-3,people:-2},once:false},
+  {id:'territory',title:'Tavolo territoriale sull’acqua',cost:.21,desc:'Coordina confronto con stakeholder e filiera per prevenire misure frammentate.',effects:{reputation:6,farmers:3,water:2},once:true}
+ ],
+ ledger:[
+  {id:'ledgeraudit',title:'Audit integrità dei batch',cost:.24,desc:'Verifica completezza delle registrazioni e risolve incoerenze prima della distribuzione.',effects:{trace:8,quality:2,reputation:2},once:false},
+  {id:'qr',title:'QR consumer layer',cost:.38,desc:'Rende visibile al pubblico la storia del malto italiano con una interfaccia semplice.',effects:{trace:5,reputation:7},once:true},
+  {id:'api',title:'API conferitori e malteria',cost:.59,desc:'Collega dati di campo, conferimento e trasformazione riducendo errori manuali.',effects:{trace:11,reliability:3,farmers:2},once:true},
+  {id:'cyber',title:'Hardening della piattaforma',cost:.44,desc:'Rafforza continuità e sicurezza del sistema di tracciabilità.',effects:{trace:6,reliability:5},once:true}
+ ],
+ logistics:[
+  {id:'routes',title:'Riprogettare rotte nazionali',cost:.31,desc:'Riduce colli di bottiglia e chilometri improduttivi nella rete di trasporto.',effects:{energy:4,reliability:4,reputation:2},once:true},
+  {id:'buffer',title:'Scorte di sicurezza mirate',cost:.46,desc:'Crea buffer minimi nei nodi più esposti senza immobilizzare eccessivo capitale.',effects:{reliability:7,quality:2},once:true},
+  {id:'rail',title:'Slot intermodali prioritari',cost:.54,desc:'Sposta parte dei volumi su soluzioni meno vulnerabili al traffico stradale.',effects:{energy:5,reliability:3,reputation:3},once:true},
+  {id:'expedite',title:'Trasporto espresso selettivo',cost:.27,desc:'Sblocca una criticità urgente, ma aumenta costi ed efficienza ambientale peggiora.',effects:{reliability:5,energy:-4,reputation:-1},once:false}
+ ],
+ portfolio:[
+  {id:'zero',title:'Allocare capacità alla linea 0.0',cost:.66,desc:'Aumenta flessibilità del portafoglio analcolico con una pianificazione dedicata.',effects:{reputation:5,reliability:2,quality:2},once:true},
+  {id:'responsible',title:'Framework comunicazione responsabile',cost:.19,desc:'Allinea campagne, retail e attivazioni con linee guida chiare e verificabili.',effects:{reputation:8,people:2},once:true},
+  {id:'forecast',title:'Demand sensing retail',cost:.37,desc:'Integra dati commerciali per ridurre oscillazioni di produzione e scorte.',effects:{reliability:4,energy:3,reputation:2},once:true},
+  {id:'ferrari',title:'Experience 0.0 ad alta visibilità',cost:.58,desc:'Progetta una attivazione premium sul segmento analcolico, con presidio reputazionale rigoroso.',effects:{reputation:9,people:-2},once:true}
+ ]
+};
+const events=[
+ {turn:2,kicker:'Agricultural alert · contratti',title:'La rete agricola chiede maggiore certezza',desc:'Una parte dei conferitori segnala costi crescenti e condizioni climatiche meno prevedibili. Una risposta tardiva ridurrebbe la qualità disponibile al momento della raccolta.',options:[
+  ['Accordo premiale pluriennale','Premia qualità e dati di campo. Costa di più oggi, ma stabilizza conferimento e fiducia.',-.52,{farmers:10,quality:4,reputation:2}],
+  ['Supporto tecnico mirato','Concentra tecnici e strumenti nei distretti più vulnerabili senza modificare tutti i contratti.',-.28,{farmers:6,quality:3,people:-2}],
+  ['Rinviare alla raccolta','Proteggi il budget nel breve termine e affronta la negoziazione soltanto a volumi noti.',0,{farmers:-8,quality:-3,reputation:-2}]
+ ]},
+ {turn:4,kicker:'Climate alert · stress idrico',title:'Siccità anticipata nei distretti',desc:'Le stazioni di monitoraggio rilevano umidità del suolo in calo. L’uso indiscriminato dell’acqua protegge la resa immediata ma aumenta la vulnerabilità dell’intera filiera.',options:[
+  ['Irrigazione di precisione','Priorità ai campi critici, dati DSS e soglie di intervento. Richiede coordinamento, ma riduce sprechi.',-.34,{water:6,quality:4,farmers:3,people:-2}],
+  ['Massimizzare la resa','Aumenta gli apporti idrici ovunque per difendere i volumi della campagna.',-.2,{quality:5,water:-13,farmers:2,reputation:-3}],
+  ['Ridurre i volumi attesi','Protegge la risorsa e stabilizza il sistema, accettando minore disponibilità di orzo.',0,{water:8,quality:-4,reliability:-2}]
+ ]},
+ {turn:6,kicker:'Harvest alert · conferimento',title:'Lotti disomogenei durante la raccolta',desc:'La campagna produce partite con parametri diversi. Una lavorazione accelerata può aumentare la disponibilità immediata, ma compromette il controllo della qualità.',options:[
+  ['Segmentare i lotti','Crea buffer separati e controlli aggiuntivi prima della maltazione.',-.31,{quality:8,trace:5,reliability:-2}],
+  ['Miscelazione controllata','Compromesso operativo: riduci la variabilità con controlli rapidi e limiti di tolleranza.',-.13,{quality:3,trace:1,reliability:1}],
+  ['Accelerare il flusso','Evita congestioni in entrata, ma aumenta il rischio di difetti nelle fasi successive.',0,{quality:-8,trace:-4,reliability:3}]
+ ]},
+ {turn:8,kicker:'Industrial alert · maltazione',title:'Picco energetico e manutenzione differita',desc:'Durante la maltazione aumenta il carico termico. Un componente mostra segnali di usura e la finestra di manutenzione è limitata.',options:[
+  ['Fermata programmata breve','Riduci il rischio di guasto e ricalibri i parametri. Il flusso rallenta temporaneamente.',-.29,{reliability:9,quality:3,energy:2}],
+  ['Proseguire a regime ridotto','Mantieni la linea attiva con monitoraggio rafforzato e minore capacità.',-.11,{reliability:3,quality:1,energy:3,people:-3}],
+  ['Spingere la produzione','Evita rallentamenti ora, accettando un rischio elevato nelle settimane successive.',0,{reliability:-10,energy:-5,quality:-3}]
+ ]},
+ {turn:9,kicker:'Utility alert · territorio',title:'Limitazioni temporanee ai prelievi idrici',desc:'Il territorio entra in una fase di stress. Gli interventi già approvati fanno ora la differenza: il sistema deve decidere come garantire continuità senza scaricare il problema a valle.',options:[
+  ['Ridurre carichi non essenziali','Sposta lavorazioni e utilizza il margine operativo già costruito.',-.18,{water:8,reliability:-2,people:-2,reputation:3}],
+  ['Acquisto emergenziale','Protegge la continuità di breve periodo, ma non risolve la vulnerabilità strutturale.',-.44,{water:7,reliability:3,reputation:-2}],
+  ['Mantenere il piano ordinario','Evita costi immediati, ma erode rapidamente la riserva e la credibilità.',0,{water:-13,reliability:-5,reputation:-5}]
+ ]},
+ {turn:10,kicker:'Supply chain alert · rete',title:'Congestione logistica sulla dorsale adriatica',desc:'Un blocco temporaneo aumenta i tempi di trasporto. È necessario proteggere le consegne senza compromettere il piano energetico e il budget finale.',options:[
+  ['Piano intermodale','Rialloca volumi su rotte alternative con maggiore coordinamento e minori emissioni.',-.26,{reliability:6,energy:3,reputation:2,people:-1}],
+  ['Trasporto espresso','Ripristina rapidamente una quota di consegne, aumentando il carico ambientale.',-.35,{reliability:7,energy:-5,reputation:-1}],
+  ['Accettare ritardi selettivi','Mantiene il budget ma riduce l’affidabilità commerciale.',0,{reliability:-7,reputation:-4}]
+ ]},
+ {turn:11,kicker:'Portfolio alert · mercato',title:'La domanda 0.0 accelera prima del previsto',desc:'Il canale retail richiede una revisione del mix. Aumentare capacità senza pianificazione può destabilizzare produzione e qualità; restare fermi può ridurre il valore strategico del portafoglio.',options:[
+  ['Ramp-up controllato','Aumenta gradualmente la capacità con forecast dedicato e monitoraggio industriale.',-.38,{reputation:7,reliability:3,quality:2}],
+  ['Campagna ad alta visibilità','Concentra risorse sull’attivazione premium, rinviando parte degli adeguamenti industriali.',-.31,{reputation:9,reliability:-3,people:-2}],
+  ['Nessuna riallocazione','Mantiene la stabilità produttiva, ma perde una finestra di sviluppo del portafoglio.',0,{reputation:-5,reliability:2}]
+ ]}
+];
+
+let state;let selectedNode='fields';let selectedMode='pcto';let currentEvent=null;let gameStarted=false;
+function formatMoneyLang(x,lang){return '€ '+Math.max(x,0).toFixed(2).replace('.',lang==='it'?',':'.')+' M'}
+function formatMoney(x){return formatMoneyLang(x,currentLang)}
+function addLog(type,turn,it,en){state.logs.push({type,turn,it,en})}
+function logText(l){return l[currentLang]||tr(l.text||l.it||'')}
+function newState(){return {turn:1,budget:selectedMode==='corporate'?6.7:7.8,metrics:{quality:74,water:62,energy:58,trace:75,reliability:74,farmers:70,reputation:69,people:76},prev:{},applied:[],upgrades:[],recurring:[],used:0,logs:[{type:'info',turn:1,it:'Control room inizializzata. Definire le priorità della campagna.',en:'Control room initialised. Define the priorities for the campaign.'}],history:[]}}
+function chooseMode(mode){selectedMode=mode;document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('selected',x.dataset.mode===mode))}
+function startGame(){if(!state)state=newState();gameStarted=true;document.getElementById('introModal').classList.remove('open');render();showToast((selectedMode==='corporate'?'Operations Room':'PCTO Academy')+' '+uiText('active'))}
+function openIntro(){document.getElementById('introModal').classList.add('open')}
+function openCredits(){document.getElementById('creditsModal').classList.add('open')}
+function clamp(x){return Math.max(0,Math.min(100,Math.round(x)))}
+function applyEffects(effects){Object.entries(effects||{}).forEach(([k,v])=>{if(k==='budget')state.budget+=v;else state.metrics[k]=clamp(state.metrics[k]+v)})}
+function effectTag(k,v){const label={quality:'qualità',water:'acqua',energy:'energia',trace:'ledger',reliability:'affidabilità',farmers:'agricoltori',reputation:'reputazione',people:'team'}[k]||k;return `<span class="effect ${v>=0?'positive':'negative'}">${v>=0?'+':''}${v} ${tr(label)}</span>`}
+function selectNode(id){selectedNode=id;document.querySelectorAll('.node').forEach(x=>x.classList.toggle('selected',x.dataset.node===id));renderRight()}
+function render(){document.getElementById('budget').textContent=formatMoney(state.budget);document.getElementById('phaseIndex').textContent=String(state.turn).padStart(2,'0');document.getElementById('phaseLabel').textContent=tr(phases[state.turn-1][1]);document.getElementById('phaseMonth').textContent=`${tr(phases[state.turn-1][0])} · ${uiText('week')} ${state.turn}/12`;document.getElementById('turnOverlay').textContent=String(state.turn).padStart(2,'0')+' / 12';document.getElementById('weatherLabel').textContent=tr(phases[state.turn-1][2]);renderMetrics();renderTimeline();renderLog();renderRight();updateNodeStatuses()}
+function renderMetrics(){const el=document.getElementById('metricList');el.innerHTML=Object.entries(metricDefs).map(([k,[label,desc]])=>{const v=state.metrics[k];const prev=state.prev[k]??v;const d=v-prev;const status=v<45?'bad':v>74?'good':'mid';return `<div class="metric" data-status="${status}" title="${tr(desc)}"><div class="metric-top"><span class="metric-label">${tr(label)}</span><span class="metric-value">${v}</span></div><div class="bar"><i style="width:${v}%"></i></div><div class="metric-meta"><span>${v<45?tr('criticità'):v>74?tr('solido'):tr('sotto controllo')}</span><span class="delta ${d>0?'up':d<0?'down':''}">${d?`${d>0?'+':''}${d}`:'—'}</span></div></div>`}).join('')}
+function renderTimeline(){document.getElementById('timeline').innerHTML=phases.map((p,i)=>`<div class="month ${i+1<state.turn?'done':i+1===state.turn?'current':''}"><div><b>${tr(p[0])}</b><span>${tr(p[1])}</span></div><em>${i+1<state.turn?tr('completato'):i+1===state.turn?tr('in corso'):tr('programmato')}</em></div>`).join('')}
+function renderLog(){document.getElementById('logList').innerHTML=state.logs.slice().reverse().map(l=>`<div class="log-row ${l.type||''}"><small>${uiText('turn')} ${String(l.turn).padStart(2,'0')}</small><p>${logText(l)}</p></div>`).join('')}
+function renderRight(){const n=nodes[selectedNode];const photo=document.getElementById('nodePhoto');photo.style.opacity='.18';setTimeout(()=>{photo.src=n.photo;photo.alt=tr(n.photoTitle)+' · reference visual';document.getElementById('nodePhotoTitle').textContent=tr(n.photoTitle);document.getElementById('nodePhotoLabel').textContent=tr(n.photoLabel);photo.style.opacity='1'},120);document.getElementById('nodeKicker').textContent=tr(n.kicker);document.getElementById('nodeTitle').textContent=tr(n.title);document.getElementById('nodeDesc').textContent=tr(n.desc);document.getElementById('capacityRow').innerHTML=n.caps.map(c=>`<div class="cap"><small>${tr(c[0])}</small><b>${tr(c[1])}</b></div>`).join('');document.getElementById('actionCount').textContent=state.used+' / 2';document.getElementById('actionList').innerHTML=actions[selectedNode].map(a=>{const applied=state.applied.includes(a.id);const locked=state.used>=2||state.budget<a.cost||(applied&&a.once);return `<div class="action-card ${applied&&a.once?'applied':''} ${locked?'locked':''}"><div class="action-top"><h4>${tr(a.title)}</h4><span class="action-cost">${formatMoney(a.cost)}</span></div><p>${tr(a.desc)}</p><div class="effects">${Object.entries(a.effects).map(([k,v])=>effectTag(k,v)).join('')}${a.recurring?`<span class="effect positive">${tr('effetto ricorrente')}</span>`:''}</div><button class="approve" ${locked?'disabled':''} onclick="approveAction('${selectedNode}','${a.id}')">${applied&&a.once?tr('investimento attivo'):state.used>=2?tr('limite turno raggiunto'):state.budget<a.cost?tr('budget insufficiente'):tr('approva intervento')}</button></div>`}).join('')}
+function approveAction(node,id){const a=actions[node].find(x=>x.id===id);if(!a||state.used>=2||state.budget<a.cost||(a.once&&state.applied.includes(id)))return;state.prev={...state.metrics};state.budget-=a.cost;applyEffects(a.effects);state.used++;state.applied.push(id);if(a.recurring)state.recurring.push(a.recurring);addLog('action',state.turn,`Approvato: ${a.title}. Investimento ${formatMoneyLang(a.cost,'it')}.`,`Approved: ${trEn(a.title)}. Investment ${formatMoneyLang(a.cost,'en')}.`);render();showToast(uiText('actionApproved'))}
+function updateNodeStatuses(){document.querySelectorAll('.node').forEach(n=>{n.classList.remove('alert','ok');const id=n.dataset.node;let bad=false,good=false;if(id==='fields'){bad=state.metrics.farmers<50||state.metrics.quality<50;good=state.metrics.farmers>78&&state.metrics.quality>78}if(id==='malting'||id==='bari'){bad=state.metrics.reliability<50;good=state.metrics.reliability>80}if(id==='water'){bad=state.metrics.water<45;good=state.metrics.water>76}if(id==='ledger'){bad=state.metrics.trace<55;good=state.metrics.trace>83}if(id==='logistics'){bad=state.metrics.reliability<45;good=state.metrics.energy>76}if(id==='portfolio'){bad=state.metrics.reputation<50;good=state.metrics.reputation>80}if(bad)n.classList.add('alert');else if(good)n.classList.add('ok')})}
+function drift(){const corporate=selectedMode==='corporate';const d={quality:-1,water:state.turn>=4&&state.turn<=9?(corporate?-5:-3):-1,energy:state.turn>=7&&state.turn<=10?-2:0,trace:state.turn>=5?-1:0,reliability:state.turn>=7?-2:-1,farmers:state.turn<=6?-1:0,reputation:0,people:state.used>=2?-2:-1};applyEffects(d);state.recurring.forEach(r=>applyEffects(r));if(state.metrics.people<43)applyEffects({reliability:-2,quality:-1});if(state.metrics.water<40)applyEffects({reliability:-3,reputation:-2});if(state.metrics.trace<48)applyEffects({reputation:-3,quality:-2});if(state.metrics.reliability<43)applyEffects({quality:-3,people:-2})}
+function advanceTurn(){if(!gameStarted)return;if(state.turn>=12){finishGame();return}state.prev={...state.metrics};drift();state.history.push({...state.metrics});state.turn++;state.used=0;const phase=phases[state.turn-1];addLog('info',state.turn,`Aperta fase: ${phase[1]}. Forecast: ${phase[2]}.`,`Phase opened: ${trEn(phase[1])}. Forecast: ${trEn(phase[2])}.`);render();const ev=events.find(e=>e.turn===state.turn);if(ev)setTimeout(()=>openEvent(ev),250);else if(state.turn===12)setTimeout(()=>finishGame(),500)}
+function openEvent(ev){currentEvent=ev;document.getElementById('eventKicker').textContent=tr(ev.kicker);document.getElementById('eventTitle').textContent=tr(ev.title);document.getElementById('eventDesc').textContent=tr(ev.desc);document.getElementById('eventOptions').innerHTML=ev.options.map((o,i)=>`<article class="event-option"><h3>${tr(o[0])}</h3><p>${tr(o[1])}</p><div class="effects">${o[2]?`<span class="effect ${o[2]<0?'negative':'positive'}">${o[2]<0?'':'+'}${formatMoney(Math.abs(o[2]))}</span>`:`<span class="effect">${uiText('noCost')}</span>`}${Object.entries(o[3]).map(([k,v])=>effectTag(k,v)).join('')}</div><button onclick="resolveEvent(${i})">${uiText('confirm')}</button></article>`).join('');document.getElementById('eventModal').classList.add('open')}
+function resolveEvent(i){const o=currentEvent.options[i];state.prev={...state.metrics};state.budget+=o[2];applyEffects(o[3]);addLog(Object.values(o[3]).some(v=>v<-5)?'warning':'action',state.turn,`Alert risolto: ${o[0]}.`,`Alert resolved: ${trEn(o[0])}.`);document.getElementById('eventModal').classList.remove('open');currentEvent=null;render();showToast(uiText('strategySaved'))}
+function finalScore(){const m=state.metrics;const balanced=(m.quality+m.water+m.energy+m.trace+m.reliability+m.farmers+m.reputation+m.people)/8;const budget=Math.min(100,Math.max(0,state.budget/7.8*100));let penalty=0;Object.values(m).forEach(v=>{if(v<45)penalty+=8;if(v<25)penalty+=12});if(state.budget<0)penalty+=18;return Math.round(Math.max(0,Math.min(100,balanced*.82+budget*.18-penalty)))}
+function finishGame(){const score=finalScore();let profile=score>=85?'Filiera rigenerativa':score>=70?'Direzione resiliente':score>=55?'Equilibrio fragile':'Sistema sotto stress';let note=score>=85?'Hai trasformato gli interventi in un sistema coerente: resilienza agricola, disciplina industriale e reputazione si sostengono a vicenda.':score>=70?'La filiera chiude l’esercizio con una buona capacità di adattamento. Restano alcuni margini operativi da consolidare.':score>=55?'Hai garantito continuità, ma alcune scelte hanno spostato il rischio da un nodo all’altro. La filiera resta vulnerabile agli shock.':'Le pressioni cumulative hanno superato la capacità di risposta. Occorre ricostruire priorità e investimenti strutturali.';document.getElementById('reportBody').innerHTML=`<div class="report-grid"><div><div class="score-big"><small>Integrated resilience score</small><b>${score}</b><span>${tr(profile)}</span></div><p class="score-note">${tr(note)}</p><div class="report-buttons"><button class="primary-btn" onclick="resetGame()">${tr('Nuova simulazione')}</button><button class="secondary-btn" onclick="document.getElementById('reportModal').classList.remove('open')">${tr('Rivedi la mappa')}</button></div></div><div class="report-list">${Object.entries(metricDefs).map(([k,[label]])=>`<div class="report-row"><span>${tr(label)}</span><b>${state.metrics[k]}/100</b></div>`).join('')}<div class="report-row"><span>${uiText('remainingBudget')}</span><b>${formatMoney(state.budget)}</b></div><div class="report-row"><span>${uiText('approvedActions')}</span><b>${state.applied.length}</b></div></div></div>`;document.getElementById('reportModal').classList.add('open')}
+function saveGame(){if(!state)return;localStorage.setItem('breweryChallengeSave',JSON.stringify({state,selectedNode,selectedMode}));showToast(uiText('saved'))}
+function loadGame(){try{const s=JSON.parse(localStorage.getItem('breweryChallengeSave'));if(!s)return false;state=s.state;selectedNode=s.selectedNode||'fields';selectedMode=s.selectedMode||'pcto';gameStarted=true;document.getElementById('introModal').classList.remove('open');render();selectNode(selectedNode);showToast(uiText('restored'));return true}catch(e){return false}}
+function resetGame(){localStorage.removeItem('breweryChallengeSave');state=newState();gameStarted=true;selectedNode='fields';document.getElementById('reportModal').classList.remove('open');document.getElementById('introModal').classList.remove('open');render();selectNode('fields');showToast(uiText('newStarted'))}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
+captureStaticContent();applyStaticTranslations();state=newState();render();
+</script>
+</body>
+</html>
